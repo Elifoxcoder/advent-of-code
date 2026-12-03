@@ -1,0 +1,4 @@
+/.hphp/
+/build/
+*.exe
+*.o
