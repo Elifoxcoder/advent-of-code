@@ -39,7 +39,6 @@ function day3($part): void {
                         if (isset($forestMatrix[$i + $distance][$j + $distance])) { // check if the bottom right is even set
                             if($forestMatrix[$i + $distance][$j + $distance] == 1){ // check if its a tree
                                 // its a tree!
-
                                 if(isset($forestMatrix[$i + $distance][$j])) { // check if bottom left corner is set
                                     if($forestMatrix[$i + $distance][$j] == 1) { // check if its a tree
                                         // its also a tree, so we can safely say this is a square tree
@@ -55,8 +54,6 @@ function day3($part): void {
             }
         }
     }
-
-    var_dump($forestMatrix);
 
     println($squares, GREEN);
 }
