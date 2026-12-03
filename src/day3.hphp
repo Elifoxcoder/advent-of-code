@@ -1,0 +1,62 @@
+<?php
+
+function day3($part): void {
+    $forest = file_get_contents("src/day3.txt");
+
+    $forestLines = explode("\n", $forest);
+
+    $forestMatrix = [];
+
+    for ($i = 0; $i < sizeof($forestLines); $i++) {
+        $forestRows = str_split(trim($forestLines[$i]));
+
+        for ($j = 0; $j < sizeof($forestRows); $j++) {
+            if($forestRows[$j] == "#") {
+                $forestMatrix[$i][$j] = 1;
+            } else {
+                $forestMatrix[$i][$j] = 0;
+            }
+        }
+    }
+
+    $squares = 0;
+
+    for ($i = 0; $i < sizeof($forestMatrix); $i++) {
+        for ($j = 0; $j < sizeof($forestMatrix[$i]); $j++) {
+            if($forestMatrix[$i][$j] == 1) {
+                $k = $j + 1;
+                $treeFound = false;
+                $distance = 1;
+
+                $rowLength = sizeof($forestMatrix[$i]);
+
+                // Go through every cell to the right
+                while ($k < $rowLength) {
+                    if ($forestMatrix[$i][$k] == 1) { // Tree on the right found
+
+                        // now we have to check the corners 
+
+                        if (isset($forestMatrix[$i + $distance][$j + $distance])) { // check if the bottom right is even set
+                            if($forestMatrix[$i + $distance][$j + $distance] == 1){ // check if its a tree
+                                // its a tree!
+
+                                if(isset($forestMatrix[$i + $distance][$j])) { // check if bottom left corner is set
+                                    if($forestMatrix[$i + $distance][$j] == 1) { // check if its a tree
+                                        // its also a tree, so we can safely say this is a square tree
+                                        $squares++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    $k++;
+                    $distance++;
+                }
+            }
+        }
+    }
+
+    var_dump($forestMatrix);
+
+    println($squares, GREEN);
+}
