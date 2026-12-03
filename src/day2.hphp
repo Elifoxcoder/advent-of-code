@@ -1,5 +1,23 @@
 <?php
 
 function day2($part): void {
+    $string = file_get_contents("src/day2.txt");
 
+    $colors = [
+        "r" => 0,
+        "o" => 1,
+        "y" => 2,
+        "g" => 3,
+        "b" => 4,
+        "v" => 5,
+    ];
+
+    $characters = explode("", $string);
+
+    $distanceTraveled = 0;
+    $current = 0;
+
+    foreach($characters as $character) {
+
+    }
 }

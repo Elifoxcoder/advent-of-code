@@ -1,7 +1,7 @@
 <?php
 
 function day1($part): void {
-    $numbers = file_get_contents("src/file.txt");
+    $numbers = file_get_contents("src/day1.txt");
     $numbersArray = explode("\n", trim($numbers));
     $numbersOccured = [];
 
@@ -13,15 +13,19 @@ function day1($part): void {
             $numbersOccured[$trimmedNumber] = 1;
         }
     }
-
-    rsort($numbersOccured);
-
-    $topNumbers = array_slice(array_keys($numbersOccured), 0, 3);
-
     if($part == 1){
+
+        rsort($numbersOccured);
+
+        $topNumbers = array_slice(array_keys($numbersOccured), 0, 3);
+
         $result = $topNumbers[0] * $topNumbers[1] * $topNumbers[2];
     } else {
-        $result = $topNumbers[-1] * $topNumbers[-2] * $topNumbers[-3];
+        sort($numbersOccured);
+
+        $topNumbers = array_slice(array_keys($numbersOccured), 0, 3);
+
+        $result = $topNumbers[0] * $topNumbers[1] * $topNumbers[2];
     }
     echo $result;
 }
