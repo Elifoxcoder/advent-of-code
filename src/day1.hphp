@@ -1,0 +1,27 @@
+<?php
+
+function day1($part): void {
+    $numbers = file_get_contents("src/file.txt");
+    $numbersArray = explode("\n", trim($numbers));
+    $numbersOccured = [];
+
+    foreach ($numbersArray as $number) {
+        $trimmedNumber = trim($number);
+        if (array_key_exists($trimmedNumber, $numbersOccured)) {
+            $numbersOccured[$trimmedNumber]++;
+        } else {
+            $numbersOccured[$trimmedNumber] = 1;
+        }
+    }
+
+    rsort($numbersOccured);
+
+    $topNumbers = array_slice(array_keys($numbersOccured), 0, 3);
+
+    if($part == 1){
+        $result = $topNumbers[0] * $topNumbers[1] * $topNumbers[2];
+    } else {
+        $result = $topNumbers[-1] * $topNumbers[-2] * $topNumbers[-3];
+    }
+    echo $result;
+}
