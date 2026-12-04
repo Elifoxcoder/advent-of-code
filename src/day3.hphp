@@ -1,6 +1,8 @@
 <?php
 
 function day3($part): void {
+
+
     $forest = file_get_contents("src/day3.txt");
 
     $forestLines = explode("\n", $forest);
@@ -34,7 +36,7 @@ function day3($part): void {
                 while ($k < $rowLength) {
                     if ($forestMatrix[$i][$k] == 1) { // Tree on the right found
 
-                        // now we have to check the corners 
+                        // now we have to check the corners
 
                         if (isset($forestMatrix[$i + $distance][$j + $distance])) { // check if the bottom right is even set
                             if($forestMatrix[$i + $distance][$j + $distance] == 1){ // check if its a tree
@@ -55,5 +57,5 @@ function day3($part): void {
         }
     }
 
-    println($squares, GREEN);
+    println($squares);
 }

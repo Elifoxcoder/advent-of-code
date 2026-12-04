@@ -13,6 +13,9 @@ function day1($part): void {
             $numbersOccured[$trimmedNumber] = 1;
         }
     }
+
+    var_dump($numbersOccured);
+
     if($part == 1){
 
         rsort($numbersOccured);

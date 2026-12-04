@@ -1,0 +1,63 @@
+<?php
+
+declare(enforce_memory_safety=1);
+declare(strict_types=1);
+
+function day4($part):void {
+    $content: string = file_get_contents("src/day4.txt");
+
+    $barcodes: array = explode("\n", $content);
+
+    $total: int = 0;
+    foreach ($barcodes as $line) {
+        $barcode: string = trim($line);
+
+        $instructionCount: int = 1;
+        /*
+        Try as few as posssible instrcutions
+        */
+        while(!printer($barcode, $instructionCount)) {
+            $instructionCount++;
+        }
+
+        $total += $instructionCount;
+    }
+
+    echo $total;
+}
+
+function printer(string $barcode, int $instructionCount):bool {
+    $sequence: array = ["r","o","y","g","b","v"];
+    $cleanedInstruction: string = "";
+
+    $letters: array = str_split($barcode);
+
+    $instructions: array = [];
+
+    for ($i: int = 0; $i < $instructionCount; $i++) {
+        $instructions[] = "?";
+    }
+
+    // check each letter if its matches
+
+    $instruction: int = 0;
+
+    for ($i: int = 0; $i < sizeof($letters); $i++) {
+        $letter: string = $letters[$i];
+
+        if($letter != "?") {
+            if($instructions[$instruction] == "?") {
+                $instructions[$instruction] = $letter;
+            } else if($instructions[$instruction] != $letter) {
+                return false;
+            }
+        }
+
+        $instruction++;
+        if($instruction == $instructionCount) {
+            $instruction = 0;
+        }
+    }
+
+    return true;
+}
