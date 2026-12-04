@@ -5,32 +5,49 @@ declare(strict_types=1);
 
 function day4($part):void {
     $content: string = file_get_contents("src/day4.txt");
+    if($part == 1) {
 
-    $barcodes: array = explode("\n", $content);
 
-    $total: int = 0;
-    foreach ($barcodes as $line) {
-        $barcode: string = trim($line);
+        $barcodes: array = explode("\n", $content);
+
+        $total: int = 0;
+        foreach ($barcodes as $line) {
+            $barcode: string = trim($line);
+
+            $instructionCount: int = 1;
+            /*
+            Try as few as posssible instrcutions
+            */
+            $letters: array = str_split($barcode);
+            while(!printer($barcode, $instructionCount, $letters)) {
+                $instructionCount++;
+            }
+
+            $total += $instructionCount;
+        }
+
+        echo $total;
+
+    } else {
+        $barcode: string = str_replace("\r", "", str_replace("\n", "", $content));
 
         $instructionCount: int = 1;
         /*
         Try as few as posssible instrcutions
         */
-        while(!printer($barcode, $instructionCount)) {
+        $letters: array = str_split($barcode);
+
+        while(!printer($barcode, $instructionCount, $letters)) {
             $instructionCount++;
         }
 
-        $total += $instructionCount;
+        echo $instructionCount;
     }
-
-    echo $total;
 }
 
-function printer(string $barcode, int $instructionCount):bool {
+function printer(string $barcode, int $instructionCount, array $letters):bool {
     $sequence: array = ["r","o","y","g","b","v"];
     $cleanedInstruction: string = "";
-
-    $letters: array = str_split($barcode);
 
     $instructions: array = [];
 
